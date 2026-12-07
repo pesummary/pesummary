@@ -541,7 +541,7 @@ class EMBright(_Base):
 
     def classification(self, rounding=5, **kwargs):
         probs = self.module.source_classification_pe_from_table(self.samples)
-        ptable = {"HasNS": probs[0], "HasRemnant": probs[1], "HasMassGap": probs[2]}
+        ptable = {"HasNS": probs[1], "HasRemnant": probs[2], "HasMassGap": probs[3]}
         if rounding is not None:
             return self.round_probabilities(ptable, rounding=rounding)
         return ptable

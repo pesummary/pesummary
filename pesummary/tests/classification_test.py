@@ -19,7 +19,7 @@ class _Base(object):
         """
         if not os.path.isdir(".outdir"):
             os.mkdir(".outdir")
-        make_result_file(gw=True, extension="dat", outdir=".outdir/")
+        make_result_file(gw=True, extension="dat", outdir=".outdir/", bns=True)
         f = read(".outdir/test.dat")
         # regenerate the mass_1_source, mass_2_source posteriors because these
         # are randomly chosen and do not correspond to
@@ -97,8 +97,8 @@ class TestEMBright(_Base):
         )
         samples = read(".outdir/test_converted.dat").samples_dict
         pesummary = EMBright(samples).classification()
-        np.testing.assert_almost_equal(p_astro[0], pesummary["HasNS"], 5)
-        np.testing.assert_almost_equal(p_astro[1], pesummary["HasRemnant"], 5)
+        np.testing.assert_almost_equal(p_astro[1], pesummary["HasNS"], 5)
+        np.testing.assert_almost_equal(p_astro[2], pesummary["HasRemnant"], 5)
         pesummary2 = EMBright.classification_from_file(
             ".outdir/test_converted.dat"
         )
