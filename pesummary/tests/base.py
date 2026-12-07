@@ -377,7 +377,7 @@ def make_injection_file(
 def make_result_file(outdir="./.outdir/", extension="json", gw=True, bilby=False, dingo=False,
                      lalinference=False, pesummary=False, pesummary_label="label",
                      config=None, psd=None, calibration=None, random_seed=None,
-                     n_samples=1000):
+                     n_samples=1000, bns=False):
     """Make a result file that can be read in by PESummary
 
     Parameters
@@ -400,7 +400,11 @@ def make_result_file(outdir="./.outdir/", extension="json", gw=True, bilby=False
                       "luminosity_distance", "geocent_time", "redshift",
                       "mass_1_source", "mass_2_source", "log_likelihood"]
         distance = np.random.random(n_samples) * 500
-        mass_1 = np.random.random(n_samples) * 100
+        if bns:
+            multiplier = 5
+        else:
+            multiplier = 100
+        mass_1 = np.random.random(n_samples) * multiplier
         q = np.random.random(n_samples) * 100
         a_1 = np.random.uniform(0, 0.99, n_samples)
         a_2 = np.random.uniform(0, 0.99, n_samples)
