@@ -119,10 +119,11 @@ conda:
   stage: build
   needs: []
   variables:
-    PYTHON_VERSION: "3.10"
+    PYTHON_VERSION: "3.11"
   before_script:
     - !reference [".conda_base", before_script]
     - conda install --name base pip2conda
+    - python -m pip install setuptools setuptools_scm wheel
     - python -m pip2conda --all --output environment.yml --python ${PYTHON_VERSION} -vv
     - echo "-----------------"
     - cat environment.yml
