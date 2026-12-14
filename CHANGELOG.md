@@ -1,3 +1,9 @@
+## 1.8.2 [14/12/2026]
+
+### Changed
+
+- ligo.em-bright >= 1.2.0 - Fixed a bug due to the order of the source classification probabilities changing with ligo.em-bright >= 1.2.0.
+
 ## 1.8.1 [21/09/2026]
 
 ### Changed
