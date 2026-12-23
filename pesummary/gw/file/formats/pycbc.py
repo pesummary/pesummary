@@ -1,18 +1,14 @@
 # Licensed under an MIT style license -- see LICENSE.md
 
-error_msg = (
-    "Unable to install '{}'. You will not be able to use some of the inbuilt "
-    "functions."
-)
 import numpy as np
 from pesummary.gw.file.formats.base_read import GWSingleAnalysisRead
 from pesummary import conf
 from pesummary.core.file.formats.ini import read_ini
-from pesummary.utils.utils import logger
+from pesummary.utils.utils import logger, import_error_msg
 try:
     from pycbc.inference.io import loadfile
 except ImportError:
-    logger.warning(error_msg.format("pycbc"))
+    logger.warning(import_error_msg.format("pycbc"))
 
 __author__ = ["Charlie Hoy <charlie.hoy@ligo.org>"]
 

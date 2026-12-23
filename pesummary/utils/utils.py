@@ -1201,7 +1201,7 @@ def unmute_logger():
 
 # import error message
 import_error_msg = (
-    "Unable to install '{}'. You will not be able to use some of the inbuilt "
+    "Unable to import '{}'. You will not be able to use some of the inbuilt "
     "functions."
 )
 
